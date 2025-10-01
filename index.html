@@ -13,7 +13,7 @@
     vr-mode-ui="enabled: false">
 
     <!-- Marqueur -->
-    <a-marker type="barcode" value="0">
+    <a-marker id="mymarker" type="barcode" value="0">
       <!-- La vidéo projetée -->
       <a-video src="#myVideo" width="4" height="2.25" position="0 0 -1" rotation="270 0 0"></a-video>
     </a-marker>
@@ -21,7 +21,23 @@
     <a-entity camera></a-entity>
   </a-scene>
 
-  <!-- Vidéo source -->
-  <video id="myVideo" src="Xertion.mp4" autoplay loop muted playsinline crossorigin="anonymous"></video>
+  <!-- Vidéo source cachée -->
+  <video id="myVideo" src="Xertion.mp4" loop muted playsinline crossorigin="anonymous" style="display:none"></video>
+
+  <script>
+    // Récupération des éléments
+    const marker = document.querySelector("#mymarker");
+    const myVideo = document.querySelector("#myVideo");
+
+    // Quand le marqueur est détecté → on joue la vidéo
+    marker.addEventListener("markerFound", () => {
+      myVideo.play();
+    });
+
+    // Quand le marqueur disparaît → on met en pause la vidéo
+    marker.addEventListener("markerLost", () => {
+      myVideo.pause();
+    });
+  </script>
 </body>
 </html>
